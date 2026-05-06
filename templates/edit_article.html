@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Edit Article</h2>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <input type="text" name="title" value="{{ article.title }}"><br><br>
+
+    <textarea name="content">{{ article.content }}</textarea><br><br>
+
+    {% if article.image %}
+        <img src="{{ article.image.url }}" width="200"><br>
+    {% endif %}
+
+    <input type="file" name="image"><br><br>
+
+    <button class="btn">Save</button>
+</form>
+
+{% endblock %}

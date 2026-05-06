@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Habr Clone</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+
+        /* NAVBAR */
+        .nav {
+            background: #111;
+            color: white;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav a {
+            color: white;
+            margin-right: 12px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav a:hover {
+            color: #ff6600;
+        }
+
+        .nav-left,
+        .nav-center,
+        .nav-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .username {
+            margin-right: 10px;
+            font-size: 13px;
+            color: #ccc;
+        }
+
+        /* BUTTON */
+        .btn {
+            padding: 6px 10px;
+            background: #ff6600;
+            color: white;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .btn:hover {
+            background: #e65c00;
+        }
+
+        .container {
+            width: 850px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 6px;
+        }
+
+        .card {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* CATEGORY LINKS */
+        .category-bar a {
+            font-size: 13px;
+            margin-right: 10px;
+            color: #ddd;
+        }
+
+        .category-bar a:hover {
+            color: #ff6600;
+        }
+
+        form {
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="nav">
+    <div class="nav-left">
+        <a href="/">🏠 Home</a>
+        <a href="/create/">➕ Create</a>
+        <a href="/bookmarks/">🔖 Bookmarks</a>
+    </div>
+
+    <div class="nav-center category-bar">
+        {% for cat in categories %}
+            <a href="/category/{{ cat.slug }}/">{{ cat.name }}</a>
+        {% endfor %}
+    </div>
+
+    <div class="nav-right">
+
+        {% if user.is_authenticated %}
+
+            <span class="username">👤 {{ user.username }}</span>
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="btn" style="border:none;">
+                    Logout
+                </button>
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<div class="container">
+    {% block content %}
+    {% endblock %}
+</div>
+
+</body>
+</html>

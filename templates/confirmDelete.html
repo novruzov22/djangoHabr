@@ -1,0 +1,10 @@
+<h2>Delete article?</h2>
+
+<p>{{ article.title }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, delete</button>
+</form>
+
+<a href="{% url 'article_detail' article.id %}">Cancel</a>

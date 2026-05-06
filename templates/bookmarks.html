@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>🔖 My Bookmarks</h2>
+
+{% for b in bookmarks %}
+    <div class="card">
+        <h3>{{ b.article.title }}</h3>
+        <a class="btn" href="/article/{{ b.article.id }}/">Open</a>
+    </div>
+{% empty %}
+    <p>No bookmarks yet</p>
+{% endfor %}
+
+{% endblock %}

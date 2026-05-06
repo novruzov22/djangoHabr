@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>{{ article.title }}</h1>
+
+<p>
+    👤 Author:
+    <a href="{% url 'profile' article.author.username %}">
+        <strong>{{ article.author.username }}</strong>
+    </a>
+</p>
+
+{% if user == article.author or user.is_staff %}
+
+    <a href="{% url 'edit_article' article.id %}" class="btn">
+        ✏️ Edit
+    </a>
+
+    <form method="post" action="{% url 'delete_article' article.id %}" style="display:inline;">
+        {% csrf_token %}
+        <button class="btn" style="background:red;">
+            🗑 Delete
+        </button>
+    </form>
+
+{% endif %}
+
+<hr>
+
+{% if article.image %}
+    <img src="{{ article.image.url }}" width="400">
+{% endif %}
+
+<p>{{ article.content }}</p>
+
+{% if article.category %}
+    <p>
+        📂
+        <a href="{% url 'category' article.category.slug %}">
+            {{ article.category.name }}
+        </a>
+    </p>
+{% endif %}
+
+<p>⭐ Rating: {{ article.average_rating }}</p>
+
+<hr>
+
+{% if user.is_authenticated %}
+
+<form method="post" action="/rate/{{ article.id }}/">
+    {% csrf_token %}
+    <input type="number" name="value" min="1" max="5">
+    <button class="btn">Rate</button>
+</form>
+
+<form method="post" action="/bookmark/{{ article.id }}/">
+    {% csrf_token %}
+    <button class="btn">Add to bookmarks</button>
+</form>
+
+{% else %}
+    <p><a href="/login/">Login to interact</a></p>
+{% endif %}
+
+{% endblock %}
